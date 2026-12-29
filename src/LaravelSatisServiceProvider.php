@@ -130,9 +130,9 @@ class LaravelSatisServiceProvider extends PackageServiceProvider
             return;
         }
 
-        $this->app->booted(function () use ($schedule) {
-            $s = $this->app->make(Schedule::class);
-
+        // Hooked on resolve, not made here: building the scheduler on every web
+        // request is wasted work, only `schedule:*` commands need it.
+        $this->app->booted(fn () => $this->callAfterResolving(Schedule::class, function (Schedule $s) use ($schedule): void {
             if ($schedule['build'] ?? null) {
                 $s->command('satis:build')->{$schedule['build']}();
             }
@@ -152,6 +152,6 @@ class LaravelSatisServiceProvider extends PackageServiceProvider
             if ($schedule['dependencies'] ?? null) {
                 $s->command('dependency:packages')->{$schedule['dependencies']}();
             }
-        });
+        }));
     }
 }
