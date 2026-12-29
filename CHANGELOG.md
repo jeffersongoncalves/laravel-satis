@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## v2.1.5 - 2026-12-29
+
+### What's Changed
+
+- Performance: the package no longer builds Laravel's scheduler on every request. Its commands are registered only when the scheduler is used, and the frequencies in `satis.schedule` are unchanged.
+
+**Full Changelog**: https://github.com/jeffersongoncalves/laravel-satis/compare/v2.1.4...v2.1.5
+
 ## v2.1.4 - 2026-10-28
 
 - The model resolver error now says "must extend" when the token model is not a `Token` subclass, and keeps "must implement" for interface contracts.
@@ -23,8 +31,8 @@ All notable changes to this project will be documented in this file.
 
 ### What's Changed
 
-* build(deps): bump ramsey/composer-install from 3 to 4 by @dependabot[bot] in https://github.com/jeffersongoncalves/laravel-satis/pull/4
-* build(deps): bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot[bot] in https://github.com/jeffersongoncalves/laravel-satis/pull/5
+* build(deps): bump ramsey/composer-install from 3 to 4 by @dependabot\[bot\] in https://github.com/jeffersongoncalves/laravel-satis/pull/4
+* build(deps): bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot\[bot\] in https://github.com/jeffersongoncalves/laravel-satis/pull/5
 
 **Full Changelog**: https://github.com/jeffersongoncalves/laravel-satis/compare/v2.0.1...v2.1.0
 
@@ -234,8 +242,8 @@ See the upgrade guide in the repository for migrating from v1.x to v2.0.
 
 ### What's Changed
 
-- **feat:** Add \ static factory method that accepts \ for flexible enum instantiation
-- Add tests for \ covering string values, self instances, and invalid values
+- **feat:** Add \\ static factory method that accepts \\ for flexible enum instantiation
+- Add tests for \\ covering string values, self instances, and invalid values
 
 ## 1.9.1 - 2026-02-17
 
